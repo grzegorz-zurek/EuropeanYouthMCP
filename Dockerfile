@@ -2,7 +2,7 @@ FROM gradle:8.6-jdk21
 
 WORKDIR /app
 
-# Install Node.js and Chromium system deps only
+# Install Node.js and Chromium system deps
 RUN apt-get update && apt-get install -y curl && \
     curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
     apt-get install -y nodejs \
@@ -15,11 +15,14 @@ RUN apt-get update && apt-get install -y curl && \
 
 COPY . .
 
-# Pre-download only Chromium
-RUN npx playwright install chromium
 RUN gradle build
+
+# Pre-download only Chromium to custom path
+RUN mkdir -p /playwright-browsers && \
+    PLAYWRIGHT_BROWSERS_PATH=/playwright-browsers npx playwright install chromium
+
+ENV PLAYWRIGHT_BROWSERS_PATH=/playwright-browsers
 
 EXPOSE 8080
 
-ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 CMD ["gradle", "run"]

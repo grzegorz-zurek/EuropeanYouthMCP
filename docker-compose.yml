@@ -11,7 +11,7 @@ services:
       - DB_URL=jdbc:postgresql://db:5432/scrapedb
       - DB_USER=postgres
       - DB_PASSWORD=postgres
-      - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+      - PLAYWRIGHT_BROWSERS_PATH=/playwright-browsers
     volumes:
       - .:/app
 
