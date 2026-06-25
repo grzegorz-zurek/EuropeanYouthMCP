@@ -11,6 +11,7 @@ services:
       - DB_URL=jdbc:postgresql://db:5432/scrapedb
       - DB_USER=postgres
       - DB_PASSWORD=postgres
+      - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
     volumes:
       - .:/app
 
@@ -20,7 +21,7 @@ services:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_DB=scrapedb
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
